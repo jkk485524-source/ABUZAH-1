@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183b72">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Ilm Dost AI</title>
+<style>
+:root{--navy:#183b72;--blue:#2867d8;--sky:#eaf2ff;--ink:#17233b;--muted:#65738b;--bg:#f5f7fc;--white:#fff;--green:#16845b;--border:#e4eaf4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Arabic","Noto Sans Devanagari",sans-serif}
+.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:86px}
+header{background:linear-gradient(135deg,#183b72,#2867d8);color:#fff;padding:22px 18px 25px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;font-size:21px}.tag{font-size:12px;opacity:.88}
+select{border:1px solid #ffffff66;background:#ffffff18;color:#fff;padding:8px 10px;border-radius:12px;font-size:13px}select option{color:#17233b}
+.welcome{margin-top:24px;font-size:23px;font-weight:800;line-height:1.45}.sub{font-size:13px;opacity:.88;margin-top:5px}
+.search{margin-top:18px;background:#fff;border-radius:14px;padding:12px 14px;color:#748099;font-size:13px}
+main{padding:18px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}.section-head h2{font-size:17px;margin:0}.small{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.card{background:#fff;border:1px solid var(--border);border-radius:17px;padding:15px;box-shadow:0 4px 15px #1a3b7010}.icon{width:39px;height:39px;border-radius:13px;background:var(--sky);display:grid;place-items:center;font-size:21px;margin-bottom:10px}.card b{font-size:14px}.card p{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+.hero-card{background:linear-gradient(120deg,#e7f0ff,#f4f7ff);border:1px solid #d7e5ff;border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}.hero-card b{font-size:15px}.hero-card p{font-size:12px;color:var(--muted);margin:5px 0 0}.hero-emoji{font-size:36px}
+button{border:0;border-radius:12px;background:var(--blue);color:white;padding:11px 14px;font-weight:700;font-size:13px;cursor:pointer}.secondary{background:#eaf1ff;color:var(--blue)}.full{width:100%;margin-top:10px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:18px;padding:16px;margin-top:14px}.hidden{display:none!important}
+.lesson{padding:13px 0;border-bottom:1px solid var(--border)}.lesson:last-child{border:0}.lesson strong{font-size:14px}.lesson p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.chatbox{height:300px;overflow:auto;background:#f7f9fd;border-radius:14px;padding:12px}.bubble{max-width:88%;padding:10px 12px;border-radius:14px;margin:8px 0;font-size:13px;line-height:1.6}.bot{background:#eaf1ff;margin-left:auto}.user{background:#dff5e9;margin-right:auto}.chatrow{display:flex;gap:8px;margin-top:10px}.chatrow input{min-width:0;flex:1;border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;font-size:13px}
+.question{font-weight:700;line-height:1.6;margin-bottom:12px}.option{display:block;width:100%;text-align:right;margin:8px 0;background:#f3f6fc;color:var(--ink);border:1px solid var(--border)}.option.selected{border-color:var(--blue);background:#eaf1ff}.feedback{font-size:13px;margin-top:10px;font-weight:700}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:#65738b;padding:7px 9px;font-size:11px;display:flex;flex-direction:column;gap:3px;align-items:center}nav button.active{color:var(--blue);background:#edf3ff}nav span{font-size:18px}
+footer{text-align:center;color:#8a96a9;font-size:10px;padding:20px}
+body[dir="ltr"] .lesson,body[dir="ltr"] .option{text-align:left}
+@media(min-width:480px){header{margin-top:12px;border-radius:26px}}
+</style>
+</head>
+<body dir="rtl">
+<div class="app">
+<header>
+ <div class="top"><div><div class="brand">📘 Ilm Dost AI</div><div class="tag" data-i="tag">آپ کا مفت تعلیمی ساتھی</div></div>
+ <select id="lang" aria-label="Language"><option value="ur">اردو</option><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+ <div class="welcome" data-i="welcome">آج کچھ نیا سیکھیں!</div>
+ <div class="sub" data-i="sub">علم سب کے لیے، ہر روز مفت۔</div>
+ <div class="search" data-i="search">🔎 مضامین، اسباق یا سوال تلاش کریں</div>
+</header>
+<main>
+<section id="home">
+ <div class="hero-card"><div><b data-i="heroTitle">آج کا سیکھنے کا ہدف</b><p data-i="heroText">ایک سبق پڑھیں اور ایک کوئز مکمل کریں۔</p><button onclick="showTab('lessons')" data-i="start">سبق شروع کریں</button></div><div class="hero-emoji">🎯</div></div>
+ <div class="section-head"><h2 data-i="subjects">مضامین</h2><span class="small" data-i="free">سب مفت</span></div>
+ <div class="grid">
+  <div class="card" onclick="showTab('lessons')"><div class="icon">➗</div><b data-i="math">ریاضی</b><p data-i="mathD">اعداد، الجبرا اور مسائل</p></div>
+  <div class="card" onclick="showTab('lessons')"><div class="icon">🔬</div><b data-i="science">سائنس</b><p data-i="scienceD">قدرت اور کائنات کو سمجھیں</p></div>
+  <div class="card" onclick="showTab('lessons')"><div class="icon">🔤</div><b data-i="english">انگلش</b><p data-i="englishD">الفاظ اور گرامر</p></div>
+  <div class="card" onclick="showTab('lessons')"><div class="icon">💻</div><b data-i="computer">کمپیوٹر</b><p data-i="computerD">ڈیجیٹل مہارتوں کی بنیاد</p></div>
+ </div>
+ <div class="section-head"><h2 data-i="quick">فوری سیکھیں</h2></div>
+ <div class="grid">
+  <div class="card" onclick="showTab('tutor')"><div class="icon">🤖</div><b data-i="ask">AI استاد سے پوچھیں</b><p data-i="askD">اپنا سوال آسان الفاظ میں لکھیں</p></div>
+  <div class="card" onclick="showTab('quiz')"><div class="icon">🧠</div><b data-i="quiz">روزانہ کوئز</b><p data-i="quizD">اپنی معلومات آزمائیں</p></div>
+ </div>
+</section>
+<section id="lessons" class="hidden">
+ <div class="section-head"><h2 data-i="lessonsTitle">مفت اسباق</h2><span class="small">4</span></div>
+ <div class="panel" id="lessonList"></div>
+ <div class="panel"><b data-i="noteTitle">سیکھنے کا مشورہ</b><p class="small" data-i="noteText">روزانہ 15 منٹ پڑھیں، پھر اپنے الفاظ میں سبق دہرائیں۔</p></div>
+</section>
+<section id="tutor" class="hidden">
+ <div class="section-head"><h2 data-i="tutorTitle">AI استاد</h2><span class="small" data-i="demo">ڈیمو موڈ</span></div>
+ <div class="panel"><p class="small" data-i="demoNotice">یہ ابتدائی ڈیمو ہے؛ حقیقی AI جوابات کے لیے محفوظ سرور کنکشن بعد میں شامل ہوگا۔</p>
+ <div class="chatbox" id="chat"><div class="bubble bot" data-i="hello">السلام علیکم! آپ کیا سیکھنا چاہتے ہیں؟ ریاضی، سائنس یا انگلش کے بارے میں پوچھیں۔</div></div>
+ <div class="chatrow"><input id="questionInput" data-ph="typeQuestion" placeholder="اپنا سوال لکھیں…"><button onclick="sendQuestion()" data-i="send">بھیجیں</button></div></div>
+</section>
+<section id="quiz" class="hidden">
+ <div class="section-head"><h2 data-i="quizTitle">آج کا کوئز</h2><span class="small" id="scoreLabel"></span></div>
+ <div class="panel"><div class="question" id="qText"></div><div id="options"></div><div id="feedback" class="feedback"></div><button class="full" id="nextBtn" onclick="nextQuestion()" data-i="next">اگلا سوال</button></div>
+</section>
+<section id="progress" class="hidden">
+ <div class="section-head"><h2 data-i="progressTitle">میری پیش رفت</h2></div>
+ <div class="panel"><div class="icon">⭐</div><b data-i="points">آپ کے پوائنٹس</b><div style="font-size:30px;font-weight:800;color:#2867d8" id="points">0</div><p class="small" data-i="progressText">کوئز مکمل کرکے اپنے پوائنٹس بڑھائیں۔</p></div>
+ <div class="panel"><b data-i="privacy">رازداری</b><p class="small" data-i="privacyText">یہ ڈیمو آپ کے سوالات یا ذاتی معلومات کسی سرور پر نہیں بھیجتا۔</p></div>
+</section>
+<footer>Ilm Dost AI · <span data-i="footer">مفت تعلیم، سب کے لیے</span></footer>
+</main>
+<nav>
+ <button class="active" data-tab="home" onclick="showTab('home')"><span>🏠</span><i data-i="navHome">ہوم</i></button>
+ <button data-tab="lessons" onclick="showTab('lessons')"><span>📚</span><i data-i="navLessons">اسباق</i></button>
+ <button data-tab="tutor" onclick="showTab('tutor')"><span>🤖</span><i data-i="navTutor">استاد</i></button>
+ <button data-tab="quiz" onclick="showTab('quiz')"><span>🧠</span><i data-i="navQuiz">کوئز</i></button>
+ <button data-tab="progress" onclick="showTab('progress')"><span>📈</span><i data-i="navProgress">پیش رفت</i></button>
+</nav>
+</div>
+<script>
+const T={
+ur:{tag:"آپ کا مفت تعلیمی ساتھی",welcome:"آج کچھ نیا سیکھیں!",sub:"علم سب کے لیے، ہر روز مفت۔",search:"🔎 مضامین، اسباق یا سوال تلاش کریں",heroTitle:"آج کا سیکھنے کا ہدف",heroText:"ایک سبق پڑھیں اور ایک کوئز مکمل کریں۔",start:"سبق شروع کریں",subjects:"مضامین",free:"سب مفت",math:"ریاضی",mathD:"اعداد، الجبرا اور مسائل",science:"سائنس",scienceD:"قدرت اور کائنات کو سمجھیں",english:"انگلش",englishD:"الفاظ اور گرامر",computer:"کمپیوٹر",computerD:"ڈیجیٹل مہارتوں کی بنیاد",quick:"فوری سیکھیں",ask:"AI استاد سے پوچھیں",askD:"اپنا سوال آسان الفاظ میں لکھیں",quiz:"روزانہ کوئز",quizD:"اپنی معلومات آزمائیں",lessonsTitle:"مفت اسباق",noteTitle:"سیکھنے کا مشورہ",noteText:"روزانہ 15 منٹ پڑھیں، پھر اپنے الفاظ میں سبق دہرائیں۔",tutorTitle:"AI استاد",demo:"ڈیمو موڈ",demoNotice:"یہ ابتدائی ڈیمو ہے؛ حقیقی AI جوابات کے لیے محفوظ سرور کنکشن بعد میں شامل ہوگا۔",hello:"السلام علیکم! آپ کیا سیکھنا چاہتے ہیں؟ ریاضی، سائنس یا انگلش کے بارے میں پوچھیں۔",typeQuestion:"اپنا سوال لکھیں…",send:"بھیجیں",quizTitle:"آج کا کوئز",next:"اگلا سوال",progressTitle:"میری پیش رفت",points:"آپ کے پوائنٹس",progressText:"کوئز مکمل کرکے اپنے پوائنٹس بڑھائیں۔",privacy:"رازداری",privacyText:"یہ ڈیمو آپ کے سوالات یا ذاتی معلومات کسی سرور پر نہیں بھیجتا۔",footer:"مفت تعلیم، سب کے لیے",navHome:"ہوم",navLessons:"اسباق",navTutor:"استاد",navQuiz:"کوئز",navProgress:"پیش رفت",correct:"بالکل درست! +10 پوائنٹس",wrong:"اچھی کوشش! درست جواب: ",tryAgain:"اگلا سوال دبائیں۔",unknown:"میں ابھی ڈیمو موڈ میں ہوں۔ آپ ریاضی، سائنس، انگلش یا کمپیوٹر کے بارے میں پوچھ سکتے ہیں۔",lessonNames:["ریاضی: جمع اور تفریق","سائنس: پودوں کی ضرورتیں","انگلش: روزمرہ کے الفاظ","کمپیوٹر: انٹرنیٹ کیا ہے؟"],lessonDesc:["اعداد کو جمع اور منفی کرنا سیکھیں۔","پودوں کو پانی، روشنی اور ہوا کی ضرورت ہوتی ہے۔","Hello کا مطلب سلام، Thank you کا مطلب شکریہ ہے۔","انٹرنیٹ دنیا بھر کے کمپیوٹرز کو جوڑتا ہے۔"]},
+en:{tag:"Your free learning companion",welcome:"Learn something new today!",sub:"Knowledge for everyone, free every day.",search:"🔎 Search subjects, lessons or questions",heroTitle:"Today's learning goal",heroText:"Read one lesson and complete one quiz.",start:"Start lesson",subjects:"Subjects",free:"All free",math:"Math",mathD:"Numbers, algebra and problems",science:"Science",scienceD:"Understand nature and the universe",english:"English",englishD:"Words and grammar",computer:"Computing",computerD:"Digital skills fundamentals",quick:"Learn quickly",ask:"Ask the AI teacher",askD:"Write your question in simple words",quiz:"Daily quiz",quizD:"Test what you know",lessonsTitle:"Free lessons",noteTitle:"Study tip",noteText:"Study for 15 minutes daily, then explain the lesson in your own words.",tutorTitle:"AI Teacher",demo:"Demo mode",demoNotice:"This is an early demo. A secure server connection will be added for real AI answers.",hello:"Hello! What would you like to learn? Ask about math, science or English.",typeQuestion:"Type your question…",send:"Send",quizTitle:"Today's quiz",next:"Next question",progressTitle:"My progress",points:"Your points",progressText:"Complete quizzes to earn points.",privacy:"Privacy",privacyText:"This demo does not send your questions or personal information to a server.",footer:"Free education for everyone",navHome:"Home",navLessons:"Lessons",navTutor:"Tutor",navQuiz:"Quiz",navProgress:"Progress",correct:"Correct! +10 points",wrong:"Good try! Correct answer: ",tryAgain:"Press next question.",unknown:"I am in demo mode. You can ask about math, science, English or computing.",lessonNames:["Math: Addition and subtraction","Science: What plants need","English: Everyday words","Computing: What is the internet?"],lessonDesc:["Learn to add and subtract numbers.","Plants need water, light and air.","Hello is a greeting. Thank you shows gratitude.","The internet connects computers around the world."]},
+hi:{tag:"आपका मुफ्त सीखने का साथी",welcome:"आज कुछ नया सीखें!",sub:"हर किसी के लिए, हर दिन मुफ्त शिक्षा।",search:"🔎 विषय, पाठ या सवाल खोजें",heroTitle:"आज का सीखने का लक्ष्य",heroText:"एक पाठ पढ़ें और एक क्विज़ पूरा करें।",start:"पाठ शुरू करें",subjects:"विषय",free:"सब मुफ्त",math:"गणित",mathD:"संख्याएँ, बीजगणित और सवाल",science:"विज्ञान",scienceD:"प्रकृति और ब्रह्मांड को समझें",english:"अंग्रेज़ी",englishD:"शब्द और व्याकरण",computer:"कंप्यूटर",computerD:"डिजिटल कौशल की बुनियाद",quick:"जल्दी सीखें",ask:"AI शिक्षक से पूछें",askD:"अपना सवाल आसान शब्दों में लिखें",quiz:"रोज़ाना क्विज़",quizD:"अपनी जानकारी जाँचें",lessonsTitle:"मुफ्त पाठ",noteTitle:"पढ़ाई की सलाह",noteText:"रोज़ 15 मिनट पढ़ें और पाठ को अपने शब्दों में दोहराएँ।",tutorTitle:"AI शिक्षक",demo:"डेमो मोड",demoNotice:"यह शुरुआती डेमो है। असली AI जवाबों के लिए सुरक्षित सर्वर बाद में जोड़ा जाएगा।",hello:"नमस्ते! आप क्या सीखना चाहते हैं? गणित, विज्ञान या अंग्रेज़ी पूछें।",typeQuestion:"अपना सवाल लिखें…",send:"भेजें",quizTitle:"आज का क्विज़",next:"अगला सवाल",progressTitle:"मेरी प्रगति",points:"आपके अंक",progressText:"क्विज़ पूरा करके अंक बढ़ाएँ।",privacy:"गोपनीयता",privacyText:"यह डेमो आपके सवाल या निजी जानकारी किसी सर्वर पर नहीं भेजता।",footer:"सबके लिए मुफ्त शिक्षा",navHome:"होम",navLessons:"पाठ",navTutor:"शिक्षक",navQuiz:"क्विज़",navProgress:"प्रगति",correct:"सही! +10 अंक",wrong:"अच्छी कोशिश! सही जवाब: ",tryAgain:"अगला सवाल दबाएँ।",unknown:"मैं अभी डेमो मोड में हूँ। गणित, विज्ञान, अंग्रेज़ी या कंप्यूटर के बारे में पूछें।",lessonNames:["गणित: जोड़ और घटाव","विज्ञान: पौधों को क्या चाहिए","अंग्रेज़ी: रोज़मर्रा के शब्द","कंप्यूटर: इंटरनेट क्या है?"],lessonDesc:["संख्याओं को जोड़ना और घटाना सीखें।","पौधों को पानी, रोशनी और हवा चाहिए।","Hello का अर्थ नमस्ते, Thank you का अर्थ धन्यवाद है।","इंटरनेट दुनिया भर के कंप्यूटरों को जोड़ता है।"]}
+};
+let lang="ur",points=0,qi=0,answered=false;
+const quizData=[
+ {q:{ur:"5 + 7 کتنے ہوتے ہیں؟",en:"What is 5 + 7?",hi:"5 + 7 कितना होता है?"},o:[["10","10","10"],["12","12","12"],["13","13","13"]],a:1},
+ {q:{ur:"پودے اپنی غذا بنانے کے لیے کس چیز کی روشنی استعمال کرتے ہیں؟",en:"Which light do plants use to make food?",hi:"पौधे भोजन बनाने के लिए किसकी रोशनी का उपयोग करते हैं?"},o:[["چاند / Moon","Moon","चाँद"],["سورج / Sun","Sun","सूरज"],["چراغ / Lamp","Lamp","दीपक"]],a:1},
+ {q:{ur:"HTML بنیادی طور پر کس کام آتی ہے؟",en:"What is HTML mainly used for?",hi:"HTML का मुख्य उपयोग किसलिए होता है?"},o:[["ویب صفحہ بنانے کے لیے","Creating web pages","वेब पेज बनाने के लिए"],["کھانا پکانے کے لیے","Cooking","खाना पकाने के लिए"],["تصویر کھینچنے کے لیے","Taking photos","फोटो लेने के लिए"]],a:0}
+];
+function showTab(id){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));}
+function applyLang(){lang=document.getElementById("lang").value;document.documentElement.lang=lang;document.body.dir=lang==="en"?"ltr":"rtl";document.querySelectorAll("[data-i]").forEach(el=>{let k=el.dataset.i;if(T[lang][k])el.textContent=T[lang][k]});document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=T[lang][el.dataset.ph]);renderLessons();renderQuestion();}
+document.getElementById("lang").addEventListener("change",applyLang);
+function renderLessons(){let t=T[lang];document.getElementById("lessonList").innerHTML=t.lessonNames.map((n,i)=>`<div class="lesson"><strong>${["➗","🌱","🔤","🌐"][i]} ${n}</strong><p>${t.lessonDesc[i]}</p></div>`).join("");}
+function renderQuestion(){let q=quizData[qi];document.getElementById("qText").textContent=q.q[lang];document.getElementById("options").innerHTML=q.o.map((o,i)=>`<button class="option" onclick="choose(${i})">${o[lang==="ur"?0:lang==="en"?1:2]}</button>`).join("");document.getElementById("feedback").textContent="";answered=false;document.getElementById("scoreLabel").textContent=lang==="en"?"Points: "+points:lang==="hi"?"अंक: "+points:"پوائنٹس: "+points;}
+function choose(i){if(answered)return;answered=true;let q=quizData[qi],f=document.getElementById("feedback");if(i===q.a){points+=10;f.style.color="#16845b";f.textContent=T[lang].correct}else{f.style.color="#b45309";f.textContent=T[lang].wrong+q.o[q.a][lang==="ur"?0:lang==="en"?1:2]}document.getElementById("points").textContent=points;document.querySelectorAll(".option")[i].classList.add("selected");document.getElementById("scoreLabel").textContent=(lang==="en"?"Points: ":lang==="hi"?"अंक: ":"پوائنٹس: ")+points;}
+function nextQuestion(){qi=(qi+1)%quizData.length;renderQuestion();}
+function sendQuestion(){let input=document.getElementById("questionInput"),v=input.value.trim();if(!v)return;let chat=document.getElementById("chat");let u=document.createElement("div");u.className="bubble user";u.textContent=v;chat.appendChild(u);let b=document.createElement("div");b.className="bubble bot";let lower=v.toLowerCase();if(/2\s*\+\s*2|دو جمع دو|दो जमा दो/.test(lower))b.textContent=lang==="en"?"2 + 2 = 4. Addition combines quantities.":lang==="hi"?"2 + 2 = 4। जोड़ने से मात्राएँ मिलती हैं।":"2 + 2 = 4۔ جمع کرنے سے مقداریں ملتی ہیں۔";else if(/plant|پود|पौध/.test(lower))b.textContent=T[lang].lessonDesc[1];else if(/html|computer|کمپیوٹر|कंप्यूटर/.test(lower))b.textContent=T[lang].lessonDesc[3];else b.textContent=T[lang].unknown;chat.appendChild(b);chat.scrollTop=chat.scrollHeight;input.value="";}
+renderLessons();renderQuestion();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
